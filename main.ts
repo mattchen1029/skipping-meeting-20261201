@@ -41,6 +41,14 @@ function validateLine(line: string): void {
   if (!line.trim()) {
     throw new Error('line must not be only whitespace');
   }
+  // The gate reads the file as UTF-8 text; a stray control character would
+  // still count toward the 140 but could garble the line on the feed, so
+  // refuse any character below the space that is not already excluded above.
+  for (const ch of line) {
+    if (ch.codePointAt(0)! < 0x20) {
+      throw new Error('line must not contain control characters');
+    }
+  }
 }
 
 function writeEntry(line: string, outDir: string): void {

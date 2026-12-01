@@ -1,0 +1,8 @@
+{
+  "name": "skipping-meeting-20261201",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The funniest excuse for skipping a meeting, in one line — a make.fun entry.",
+  "license": "MIT"
+}
